@@ -1,0 +1,83 @@
+Tue Dec  1 20:54:58 UTC 2026
+=== containers ===
+NAME                   IMAGE                             COMMAND                  SERVICE      CREATED       STATUS                 PORTS
+clinsense-localstack   localstack/localstack:latest      "docker-entrypoint.sh"   localstack   5 hours ago   Up 5 hours (healthy)   127.0.0.1:4566->4566/tcp
+clinsense-minio        cgr.dev/chainguard/minio:latest   "/usr/bin/minio serv…"   minio        5 hours ago   Up 5 hours             127.0.0.1:9000-9001->9000-9001/tcp
+clinsense-mosquitto    eclipse-mosquitto:2               "/docker-entrypoint.…"   mosquitto    5 hours ago   Up 32 minutes          127.0.0.1:1883->1883/tcp
+=== tabelas ===
+{
+    "TableNames": [
+        "clinsense_alertas",
+        "clinsense_quente"
+    ]
+}
+=== quente ===
+{
+    "Count": 2536,
+    "ScannedCount": 2536,
+    "ConsumedCapacity": null
+}
+=== alertas ===
+{
+    "Count": 251,
+    "ScannedCount": 251,
+    "ConsumedCapacity": null
+}
+=== P246 ===
+            },
+            "patient_id": {
+                "S": "P246"
+            },
+            "spo2": {
+                "N": "87"
+            },
+            "ts": {
+                "S": "2026-12-01T16:27:20Z"
+            },
+            "ttl": {
+                "N": "1798734883"
+            }
+        },
+        {
+            "bpm": {
+                "N": "127"
+            },
+            "motivo": {
+                "S": "bpm 127 acima de 120; spo2 85 abaixo de 92"
+            },
+            "patient_id": {
+                "S": "P246"
+            },
+            "spo2": {
+                "N": "85"
+            },
+            "ts": {
+                "S": "2026-12-01T16:27:25Z"
+            },
+            "ttl": {
+                "N": "1798734901"
+            }
+        }
+    ],
+    "Count": 97,
+    "ScannedCount": 251,
+    "ConsumedCapacity": null,
+    "NextToken": "eyJFeGNsdXNpdmVTdGFydEtleSI6IG51bGwsICJib3RvX3RydW5jYXRlX2Ftb3VudCI6IDV9"
+}
+=== objetos ===
+0
+=== analitico ===
+paciente   leituras   bpm_medio  bpm_max  spo2_min  anomalias
+--------------------------------------------------------------
+P246            253        96.0      145        85         91
+P005            254        75.2       96        92          0
+P002            254        75.2       98        92          0
+P008            254        75.2      101        92          0
+P007            254        75.1       91        92          0
+P004            253        74.9       94        92          0
+P001            255        74.8       98        90          0
+P003            254        74.7       96        90          0
+P009            254        74.6       97        92          0
+P006            254        74.6       98        91          0
+--------------------------------------------------------------
+total de pacientes: 10

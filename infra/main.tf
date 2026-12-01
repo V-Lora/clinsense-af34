@@ -80,7 +80,7 @@ resource "aws_lambda_function" "processador" {
       SNS_TOPIC      = aws_sns_topic.alertas.arn
       BPM_MAX        = "120"
       BPM_MIN        = "50"
-      SPO2_MIN       = "96"
+      SPO2_MIN = "96"
     }
   }
 }
