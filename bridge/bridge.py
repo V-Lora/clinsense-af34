@@ -85,6 +85,15 @@ def main():
     c.username_pw_set(USER, PWD)
     c.on_connect = ao_conectar
     c.on_message = ao_receber
+    try:
+        minio.head_bucket(Bucket=BUCKET)
+    except Exception:
+        try:
+            minio.create_bucket(Bucket=BUCKET)
+            print("bucket %s criado" % BUCKET, flush=True)
+        except Exception as e:
+            print("aviso: bucket %s indisponivel (%s)" % (BUCKET, e), flush=True)
+
     c.connect(HOST, PORT, keepalive=30)
     print("ponte %s:%s -> Firehose %s + MinIO %s" % (HOST, PORT, STREAM, BUCKET), flush=True)
     c.loop_forever()

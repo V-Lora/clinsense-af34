@@ -9,6 +9,7 @@ echo "    paciente: ${PACIENTE_ANOMALO:-nao definido}"
 echo
 
 set -u
+PY=$(command -v python3 || command -v python)
 cd "$(dirname "$0")/.."
 set -a; . ./.env; set +a
 
@@ -22,12 +23,12 @@ docker exec clinsense-localstack awslocal dynamodb list-tables 2>/dev/null \
 
 echo
 echo "===== 3. detector ====="
-python3 scripts/resumo_ddb.py
+"$PY" scripts/resumo_ddb.py
 
 echo
 echo "===== 4. object store ====="
-python3 scripts/resumo_minio.py
+"$PY" scripts/resumo_minio.py
 
 echo
 echo "===== 5. consulta analitica ====="
-python3 analytics/consulta.py 2>&1 | tail -15
+"$PY" analytics/consulta_detalhe.py 2>&1 | tail -15

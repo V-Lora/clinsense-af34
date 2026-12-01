@@ -20,13 +20,15 @@ set -a; . ./.env; set +a
 
 if [ -z "${LOCALSTACK_AUTH_TOKEN}" ]; then
   echo "[up] ERRO: LOCALSTACK_AUTH_TOKEN vazio." >&2
-  echo "[up] exporte o token antes de rodar." >&2
+  echo "[up] Gere um token gratuito em https://app.localstack.cloud/settings/auth-tokens" >&2
+  echo "[up] e grave no .env desta pasta: LOCALSTACK_AUTH_TOKEN=seu_token" >&2
   exit 1
 fi
 
-mkdir -p mosquitto/config mosquitto/data minio-data .localstack
+mkdir -p infra/mosquitto .localstack
 
-cat > mosquitto/config/mosquitto.conf <<'CONF'
+cat > infra/mosquitto/mosquitto.conf <<'CONF'
+user root
 listener 1883
 allow_anonymous false
 password_file /mosquitto/config/passwd
@@ -35,13 +37,24 @@ persistence_location /mosquitto/data/
 log_dest stdout
 CONF
 
-if [ ! -f mosquitto/config/passwd ]; then
-  docker run --rm -v "$PWD/mosquitto/config:/cfg" eclipse-mosquitto:2 \
-    mosquitto_passwd -b -c /cfg/passwd "$MQTT_USER" "$MQTT_PASS"
+if [ ! -f infra/mosquitto/passwd ]; then
+  MSYS_NO_PATHCONV=1 docker run --rm -v "$PWD/infra/mosquitto:/cfg" --entrypoint mosquitto_passwd \
+    eclipse-mosquitto:2 -b -c /cfg/passwd "$MQTT_USER" "$MQTT_PASS"
   echo "[up] password file criado"
 else
   echo "[up] password file mantido"
 fi
 
 docker compose up -d --wait
+
+echo "[up] aguardando MinIO na porta 9000"
+for i in $(seq 1 60); do
+  if (exec 3<>/dev/tcp/127.0.0.1/9000) 2>/dev/null; then
+    exec 3>&-
+    echo "[up] MinIO respondendo"
+    break
+  fi
+  sleep 1
+done
+
 docker compose ps
