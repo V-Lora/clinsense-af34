@@ -2,8 +2,8 @@
 
 ## Ferramentas de IA utilizadas
 
-- Assistente de IA conversacional — apoio na depuração do pipeline e na redação da Parte A.
-- Geração de código assistida — esqueleto de trechos do Terraform e dos scripts de evidência.
+- **Adapta ONE** — plataforma de IA utilizada como apoio na depuração do pipeline,
+  na geração de código assistida e na redação da Parte A.
 
 ## Onde a IA foi usada
 
